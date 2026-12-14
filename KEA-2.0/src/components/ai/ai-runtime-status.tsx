@@ -168,7 +168,7 @@ export function AIRuntimeStatus({
     <div className={`inline-flex items-center gap-2 ${className}`}>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetTrigger render={
-          <div className="cursor-pointer">{statusBadge}</div>
+          <button type="button" className="cursor-pointer bg-transparent border-0 p-0 text-left">{statusBadge}</button>
         } />
         <SheetContent side="right" className="w-[90vw] max-w-md overflow-y-auto">
           <SheetHeader className="text-left pb-4 border-b border-border/60">
@@ -210,7 +210,7 @@ export function AIRuntimeStatus({
                     <p className="text-xs text-muted-foreground">
                       {demoMode
                         ? "Zero external API calls. Uses KEA verified curriculum engine."
-                        : "Active LLM synthesis via Gemini / Groq / NVIDIA cascade."}
+                        : "Active LLM synthesis via Gemini / Groq cascade."}
                     </p>
                   </div>
                   <Button

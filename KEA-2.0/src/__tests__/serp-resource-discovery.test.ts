@@ -48,7 +48,7 @@ describe("KEA SERP Resource Discovery & Caching Suite", () => {
     let serpApiCallCount = 0;
 
     // Simulated SerpApi fetcher
-    const mockFetch = (async (_url: string | URL | Request) => {
+    const mockFetch = (async () => {
       serpApiCallCount++;
       return {
         ok: true,
@@ -220,7 +220,7 @@ describe("KEA SERP Resource Discovery & Caching Suite", () => {
     // Local filtering for a missing video category — MUST NOT trigger any additional SERP calls.
     // The return value (an array of matched resources) is intentionally unused; what matters
     // is that no new API calls are made (serpApiCallCount stays at 1).
-    const _videoFiltered = filterResourcesForStageOrConcept(resourcePool, "Video Lectures");
+    filterResourcesForStageOrConcept(resourcePool, "Video Lectures");
     // Assert call count remains untouched
     assert.equal(serpApiCallCount, 1, "Missing video must NEVER trigger a secondary SERP search");
   });

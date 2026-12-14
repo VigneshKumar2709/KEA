@@ -67,10 +67,12 @@ export function AILearningPanel({
 
   const conceptRef = React.useRef(concept);
   const mistakesRef = React.useRef(recentMistakes);
+  const masteryRef = React.useRef(learnerMastery);
   React.useEffect(() => {
     conceptRef.current = concept;
     mistakesRef.current = recentMistakes;
-  }, [concept, recentMistakes]);
+    masteryRef.current = learnerMastery;
+  }, [concept, recentMistakes, learnerMastery]);
 
   const fetchLearningContent = React.useCallback(async () => {
     setIsLoading(true);
@@ -88,7 +90,7 @@ export function AILearningPanel({
           topic,
           stage: stageNumber,
           concept: conceptRef.current,
-          mastery: learnerMastery,
+          mastery: masteryRef.current,
           recentMistakes: mistakesRef.current,
           pace,
           demoMode,
@@ -109,10 +111,11 @@ export function AILearningPanel({
     } finally {
       setIsLoading(false);
     }
-  }, [topic, stageNumber, learnerMastery, pace, demoMode]);
+  }, [topic, stageNumber, pace, demoMode]);
 
   React.useEffect(() => {
     let isMounted = true;
+
     fetch("/api/learning/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -120,7 +123,7 @@ export function AILearningPanel({
         topic,
         stage: stageNumber,
         concept: conceptRef.current,
-        mastery: learnerMastery,
+        mastery: masteryRef.current,
         recentMistakes: mistakesRef.current,
         pace,
         demoMode,
@@ -130,6 +133,11 @@ export function AILearningPanel({
       .then((data) => {
         if (!isMounted) return;
         if (data.success && data.content) {
+          setError(null);
+          setSelectedOption(null);
+          setIsAnswerSubmitted(false);
+          setShowHint(false);
+          setShowStretch(false);
           setContent(data.content);
           if (data.metadata && onMetadataUpdateRef.current) {
             onMetadataUpdateRef.current(data.metadata);
@@ -148,7 +156,7 @@ export function AILearningPanel({
     return () => {
       isMounted = false;
     };
-  }, [topic, stageNumber, concept.id, learnerMastery, pace, demoMode]);
+  }, [topic, stageNumber, concept.id, pace, demoMode]);
 
   const handleSelectOption = (idx: number) => {
     if (isAnswerSubmitted) return;

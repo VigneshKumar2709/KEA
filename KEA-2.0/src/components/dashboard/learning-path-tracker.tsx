@@ -149,7 +149,7 @@ export function LearningPathTracker() {
 
               <CardFooter className="pt-2 text-xs border-t border-border/40">
                 {isUnlocked ? (
-                  <Button size="sm" className="w-full gap-1.5 text-xs h-8 shadow-xs" render={<a href="#action-module" />}>
+                  <Button size="sm" nativeButton={false} className="w-full gap-1.5 text-xs h-8 shadow-xs" render={<a href="#action-module" />}>
                     <Sparkles className="h-3 w-3" />
                     Active Mission
                   </Button>

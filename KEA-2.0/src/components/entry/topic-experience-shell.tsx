@@ -815,6 +815,7 @@ export function TopicExperienceShell() {
             {aiViewMode === "practice" ? (
               <div className="rounded-2xl border border-border/80 bg-card/60 p-4 sm:p-6 shadow-sm">
                 <AILearningPanel
+                  key={activeAIConcept.id}
                   topic={plan.topic}
                   stageNumber={selectedStageIndex + 1}
                   concept={activeAIConcept}

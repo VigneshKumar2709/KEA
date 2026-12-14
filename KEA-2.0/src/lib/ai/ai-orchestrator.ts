@@ -104,7 +104,7 @@ export class AIOrchestrator {
       if (taskType === "interview") {
         return [preferredProvider, "fallback"];
       }
-      return Array.from(new Set([preferredProvider, "nvidia", "fallback"]));
+      return Array.from(new Set([preferredProvider, ...this.fallbackChain]));
     }
 
     if (taskType === "interview") {
@@ -114,9 +114,9 @@ export class AIOrchestrator {
     }
 
     // Content generation, topic planning, retheming, learning materials, assessments:
-    // PRIMARY: Gemini -> SECONDARY: NVIDIA NIM -> FALLBACK: Deterministic fallback.
+    // PRIMARY: Gemini -> configured fallback chain (e.g., Fallback).
     const primary = this.primaryProviderId === "groq" ? "gemini" : this.primaryProviderId;
-    return Array.from(new Set([primary, "nvidia", "fallback"]));
+    return Array.from(new Set([primary, ...this.fallbackChain]));
   }
 
   private isAuthError(errMsg: string): boolean {

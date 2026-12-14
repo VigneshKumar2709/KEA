@@ -59,9 +59,11 @@ export function AIMockTest({
   }, [onMetadataUpdate]);
 
   const targetConceptsRef = React.useRef(targetConcepts);
+  const currentMasteryRef = React.useRef(currentMastery);
   React.useEffect(() => {
     targetConceptsRef.current = targetConcepts;
-  }, [targetConcepts]);
+    currentMasteryRef.current = currentMastery;
+  }, [targetConcepts, currentMastery]);
 
   const fetchMockTest = React.useCallback(async () => {
     setIsLoading(true);
@@ -78,7 +80,7 @@ export function AIMockTest({
           topic,
           stageNumber,
           targetConcepts: targetConceptsRef.current,
-          currentMastery,
+          currentMastery: currentMasteryRef.current,
           targetDifficulty: "adaptive",
           numQuestions: 5,
           demoMode,
@@ -99,7 +101,7 @@ export function AIMockTest({
     } finally {
       setIsLoading(false);
     }
-  }, [topic, stageNumber, currentMastery, demoMode]);
+  }, [topic, stageNumber, demoMode]);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -110,7 +112,7 @@ export function AIMockTest({
         topic,
         stageNumber,
         targetConcepts: targetConceptsRef.current,
-        currentMastery,
+        currentMastery: currentMasteryRef.current,
         targetDifficulty: "adaptive",
         numQuestions: 5,
         demoMode,
@@ -138,7 +140,7 @@ export function AIMockTest({
     return () => {
       isMounted = false;
     };
-  }, [topic, stageNumber, currentMastery, demoMode]);
+  }, [topic, stageNumber, demoMode]);
 
   const handleSelectOption = (qId: string, optIndex: number) => {
     setAnswers((prev) => ({ ...prev, [qId]: optIndex }));

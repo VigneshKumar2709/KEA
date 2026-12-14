@@ -103,9 +103,11 @@ export function AIMockInterview({
   }, [onMetadataUpdate]);
 
   const targetConceptsRef = React.useRef(targetConcepts);
+  const learnerMasteryRef = React.useRef(learnerMastery);
   React.useEffect(() => {
     targetConceptsRef.current = targetConcepts;
-  }, [targetConcepts]);
+    learnerMasteryRef.current = learnerMastery;
+  }, [targetConcepts, learnerMastery]);
 
   // Initialize Interview Session
   const initSession = React.useCallback(async () => {
@@ -126,7 +128,7 @@ export function AIMockInterview({
           topic,
           stageNumber,
           targetConcepts: targetConceptsRef.current,
-          learnerMastery,
+          learnerMastery: learnerMasteryRef.current,
           demoMode,
         }),
       });
@@ -147,7 +149,7 @@ export function AIMockInterview({
     } finally {
       setIsLoading(false);
     }
-  }, [topic, stageNumber, learnerMastery, demoMode]);
+  }, [topic, stageNumber, demoMode]);
 
   React.useEffect(() => {
     let isMounted = true;
@@ -158,7 +160,7 @@ export function AIMockInterview({
         topic,
         stageNumber,
         targetConcepts: targetConceptsRef.current,
-        learnerMastery,
+        learnerMastery: learnerMasteryRef.current,
         demoMode,
       }),
     })
@@ -186,7 +188,7 @@ export function AIMockInterview({
     return () => {
       isMounted = false;
     };
-  }, [topic, stageNumber, learnerMastery, demoMode]);
+  }, [topic, stageNumber, demoMode]);
 
   // Speech Recognition Setup
   React.useEffect(() => {
